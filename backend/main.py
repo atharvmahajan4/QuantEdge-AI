@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from engine import generate_universe, history, risk
 from collections import OrderedDict
 from time import monotonic
-from fastapi.responses import JSONResponse, FileResponse
+from fastapi.responses import JSONResponse, FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 
@@ -47,9 +47,15 @@ def initialize_accounts():
 WEB=Path(__file__).parent/'web'
 app.mount('/ui',StaticFiles(directory=WEB),name='browser-ui')
 @app.get('/',include_in_schema=False)
-def browser(): return FileResponse(WEB/'market.html')
+def browser(): return FileResponse(WEB/'market.html',headers={'Cache-Control':'no-store'})
+@app.get('/market-dashboard',include_in_schema=False)
+def market_dashboard(): return browser()
 @app.get('/lab',include_in_schema=False)
-def lab(): return FileResponse(WEB/'index.html')
+def lab(): return RedirectResponse('/market-dashboard',status_code=307)
+@app.get('/engineering-test',include_in_schema=False)
+def engineering_test():
+    if os.getenv('ENABLE_SYNTHETIC_LAB','false').lower()!='true': raise HTTPException(404,'Synthetic test workspace disabled')
+    return FileResponse(WEB/'index.html',headers={'Cache-Control':'no-store'})
 
 # Bounded single-instance rate limiter for expensive endpoints.
 buckets=OrderedDict()
@@ -68,9 +74,9 @@ async def secure_response(request,call_next):
     response.headers['X-Frame-Options']='DENY'
     response.headers['Referrer-Policy']='no-referrer'
     if path.startswith(('/auth/','/account/','/paper/','/market/')): response.headers['Cache-Control']='no-store'
-    if path in ('/','/lab') or path.startswith('/ui/'):
+    if path in ('/','/lab','/market-dashboard','/engineering-test') or path.startswith('/ui/'):
         response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ws: wss:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
-    if path=='/':
+    if path in ('/','/market-dashboard','/ui/market.html'):
         response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; frame-src https://*.tradingview.com https://*.tradingview-widget.com; connect-src 'self' https://*.tradingview.com https://*.tradingview-widget.com; img-src 'self' data: https://*.tradingview.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
         response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
     return response
