@@ -19,3 +19,6 @@ The native public screener now uses eight real NSE instrument identifiers and su
 
 ## Independent historical analysis
 Upload an authorized daily OHLCV CSV via the historical research module. FastAPI validates data, calculates technical indicators, risk and transaction-cost-aware moving-average backtests. Source is user declared, not independently verified. No data is persisted by this endpoint. Tests use artificial fixtures solely to validate calculations. The public real-time feed remains unconfigured.
+
+## Product navigation update
+Separate overview, company directory, research, strategy and help views; persistent shared light/dark preference. Expanded curated NSE reference list includes brand aliases; quote coverage is limited to mapped authorized provider instruments. Startup/brand discovery does not assert current listing status. Public `/lab` redirects to strategy; synthetic developer test UI remains opt-in via `/engineering-test`. No fake prices are inserted.
