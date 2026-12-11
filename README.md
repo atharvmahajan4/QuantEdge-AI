@@ -1,1 +1,11 @@
-# QuantEdge-AI
+# QuantEdge AI — Financial Intelligence Platform
+
+Independent cloud computing portfolio project. The hosted browser client communicates with a FastAPI backend. A 5,500-instrument synthetic dataset is explicitly labeled; it is not exchange data. Paper trading uses virtual funds and fixed synthetic reference quotes. The market provider adapter is disabled unless valid credentials and public display authorization are configured. Statistical research and logistic regression are evaluated only on synthetic history. Not investment advice.
+
+## Run locally
+
+Python 3.12 recommended. `cd backend`, `python -m pip install -r requirements.txt`, `python -m uvicorn main:app --port 8000`. Open http://localhost:8000. API documentation at `/docs`. Set `DATABASE_URL` to a PostgreSQL connection string for persistence; otherwise SQLite is used. Never commit credentials.
+
+## Hosting
+
+Render Python web service: `pip install -r backend/requirements.txt`, `cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT`. Use PostgreSQL for durable data. Free hosting can sleep, and free database retention is limited. The backend-served browser client is separate from the unverified Next.js frontend in the local distribution. No production or live exchange data claim is made.
