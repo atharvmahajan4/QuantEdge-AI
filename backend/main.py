@@ -35,6 +35,8 @@ async def stream(ws:WebSocket):
             await ws.send_json({'source':'simulation','asOf':timestamp(),'updates':updates}); await asyncio.sleep(1)
     except (WebSocketDisconnect, RuntimeError): return
 
+from historical import router as historical_router
+app.include_router(historical_router)
 from accounts import router as accounts_router, init
 from research import router as research_router
 from market import router as market_router
@@ -62,7 +64,7 @@ buckets=OrderedDict()
 @app.middleware('http')
 async def secure_response(request,call_next):
     path=request.url.path
-    if path.startswith(('/auth/','/ml/','/market/')):
+    if path.startswith(('/auth/','/ml/','/market/','/historical/')):
         key=(request.client.host if request.client else 'unknown',path.split('/')[1])
         now=monotonic(); start,count=buckets.get(key,(now,0))
         if now-start>=60: start,count=now,0
@@ -73,7 +75,7 @@ async def secure_response(request,call_next):
     response.headers['X-Content-Type-Options']='nosniff'
     response.headers['X-Frame-Options']='DENY'
     response.headers['Referrer-Policy']='no-referrer'
-    if path.startswith(('/auth/','/account/','/paper/','/market/')): response.headers['Cache-Control']='no-store'
+    if path.startswith(('/auth/','/account/','/paper/','/market/','/historical/')): response.headers['Cache-Control']='no-store'
     if path in ('/','/lab','/market-dashboard','/engineering-test') or path.startswith('/ui/'):
         response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ws: wss:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
     if path in ('/','/market-dashboard','/ui/market.html'):

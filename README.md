@@ -16,3 +16,6 @@ The root page embeds official TradingView widgets for Indian companies, indices,
 Public `/lab` now redirects to `/market-dashboard`; the synthetic engineering interface is opt-in at `/engineering-test` with ENABLE_SYNTHETIC_LAB=true. Its API remains for engineering tests, not genuine exchange data.
 
 The native public screener now uses eight real NSE instrument identifiers and supports search, sector and quote sorting. `/market/universe` normalizes authorized Upstox quotes, returning null when unavailable. No public feed credential is bundled. `/lab` restores all clearly labeled simulation functionality. TradingView embeds are supplementary, not a custom quote engine.
+
+## Independent historical analysis
+Upload an authorized daily OHLCV CSV via the historical research module. FastAPI validates data, calculates technical indicators, risk and transaction-cost-aware moving-average backtests. Source is user declared, not independently verified. No data is persisted by this endpoint. Tests use artificial fixtures solely to validate calculations. The public real-time feed remains unconfigured.
