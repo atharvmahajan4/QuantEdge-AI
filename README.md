@@ -9,3 +9,6 @@ Python 3.12 recommended. `cd backend`, `python -m pip install -r requirements.tx
 ## Hosting
 
 Render Python web service: `pip install -r backend/requirements.txt`, `cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT`. Use PostgreSQL for durable data. Free hosting can sleep, and free database retention is limited. The backend-served browser client is separate from the unverified Next.js frontend in the local distribution. No production or live exchange data claim is made.
+
+## Public market dashboard
+The root page embeds official TradingView widgets for Indian companies, indices, charts, stock screening, heatmap and economic calendar. Data availability and delays depend on the provider. These widgets do not supply a data API to QuantEdge. The custom synthetic engineering and paper-trading workspace is at `/lab`. No live-data ML or backtesting claim is made. See https://www.tradingview.com/widget/.

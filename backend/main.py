@@ -47,7 +47,9 @@ def initialize_accounts():
 WEB=Path(__file__).parent/'web'
 app.mount('/ui',StaticFiles(directory=WEB),name='browser-ui')
 @app.get('/',include_in_schema=False)
-def browser(): return FileResponse(WEB/'index.html')
+def browser(): return FileResponse(WEB/'market.html')
+@app.get('/lab',include_in_schema=False)
+def lab(): return FileResponse(WEB/'index.html')
 
 # Bounded single-instance rate limiter for expensive endpoints.
 buckets=OrderedDict()
@@ -66,6 +68,9 @@ async def secure_response(request,call_next):
     response.headers['X-Frame-Options']='DENY'
     response.headers['Referrer-Policy']='no-referrer'
     if path.startswith(('/auth/','/account/','/paper/','/market/')): response.headers['Cache-Control']='no-store'
-    if path=='/' or path.startswith('/ui/'):
+    if path in ('/','/lab') or path.startswith('/ui/'):
         response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ws: wss:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+    if path=='/':
+        response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; frame-src https://*.tradingview.com https://*.tradingview-widget.com; connect-src 'self' https://*.tradingview.com https://*.tradingview-widget.com; img-src 'self' data: https://*.tradingview.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+        response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
     return response
