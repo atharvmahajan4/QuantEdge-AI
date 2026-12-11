@@ -51,7 +51,7 @@ def browser(): return FileResponse(WEB/'market.html',headers={'Cache-Control':'n
 @app.get('/market-dashboard',include_in_schema=False)
 def market_dashboard(): return browser()
 @app.get('/lab',include_in_schema=False)
-def lab(): return RedirectResponse('/market-dashboard',status_code=307)
+def lab(): return FileResponse(WEB/'index.html',headers={'Cache-Control':'no-store'})
 @app.get('/engineering-test',include_in_schema=False)
 def engineering_test():
     if os.getenv('ENABLE_SYNTHETIC_LAB','false').lower()!='true': raise HTTPException(404,'Synthetic test workspace disabled')

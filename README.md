@@ -14,3 +14,5 @@ Render Python web service: `pip install -r backend/requirements.txt`, `cd backen
 The root page embeds official TradingView widgets for Indian companies, indices, charts, stock screening, heatmap and economic calendar. Data availability and delays depend on the provider. These widgets do not supply a data API to QuantEdge. The custom synthetic engineering and paper-trading workspace is at `/lab`. No live-data ML or backtesting claim is made. See https://www.tradingview.com/widget/.
 
 Public `/lab` now redirects to `/market-dashboard`; the synthetic engineering interface is opt-in at `/engineering-test` with ENABLE_SYNTHETIC_LAB=true. Its API remains for engineering tests, not genuine exchange data.
+
+The native public screener now uses eight real NSE instrument identifiers and supports search, sector and quote sorting. `/market/universe` normalizes authorized Upstox quotes, returning null when unavailable. No public feed credential is bundled. `/lab` restores all clearly labeled simulation functionality. TradingView embeds are supplementary, not a custom quote engine.
